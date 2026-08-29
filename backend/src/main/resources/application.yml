@@ -1,0 +1,53 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: knowledge-community
+  datasource:
+    url: your database
+    username: root
+    password: "password"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  data:
+    redis:
+      host: your redis
+      port: 6379
+      database: 3
+      timeout: 2s
+app:
+  jwt:
+    secret: "change-this-development-secret-change-this-development-secret"
+    expires-minutes: 1440
+  storage:
+    local-dir: ./data/knowledge-community-uploads
+  knowledge-base:
+    capacity-bytes: 524288000
+  rag:
+    chunk-cache-prefix: kb:chunk
+  ai:
+    provider: deepseek
+    model: deepseek-chat
+    deepseek:
+      base-url: https://api.deepseek.com
+      api-key: your api-key
+  oss:
+    //endpoint:
+    //bucket-name:
+    //access-key-id:
+    //access-key-secret:
+
+logging:
+  level:
+    org.springframework.security: INFO
